@@ -1,0 +1,37 @@
+version: '3.8'
+name: epptec
+
+services:
+  web:
+    container_name: epptec
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    ports:
+      - "8085:8085"
+    volumes:
+      - ..:/var/www  
+    depends_on:
+      - db
+    environment:
+      DB_HOST: db
+      DB_NAME: epptec
+      DB_USER: user
+      DB_PASSWORD: user123 
+
+  db:
+    image: mariadb:11
+    container_name: epptec-db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: epptec
+      MYSQL_USER: user
+      MYSQL_PASSWORD: user123 
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+
+volumes:
+  db_data:
