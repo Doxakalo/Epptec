@@ -33,24 +33,5 @@ class Db {
     public function getPdo() {
         return $this->pdo;
     }
-
-    public static function testConnection() {
-        $host = getenv('DB_HOST') ?: 'db';
-        $dbname = getenv('DB_NAME') ?: 'epptec';
-        $user = getenv('DB_USER') ?: 'user';
-        $password = getenv('DB_PASSWORD') ?: '123';
-        $charset = 'utf8mb4';
-
-        $dsn = "mysql:host=$host;dbname=$dbname;charset=$charset";
-
-        try {
-            $pdo = new PDO($dsn, $user, $password, [
-                PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION
-            ]);
-            echo "✅ Připojení k databázi bylo úspěšné!";
-        } catch (PDOException $e) {
-            echo "❌ Chyba při připojení k DB: " . $e->getMessage();
-        }
-    }
 }
 ?>

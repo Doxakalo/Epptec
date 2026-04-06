@@ -13,9 +13,9 @@ $sqlStatements = [
 
     "CREATE TABLE IF NOT EXISTS account (
         id_account INT PRIMARY KEY AUTO_INCREMENT,
-        id_client INT,
-        account_number VARCHAR(20),
-        FOREIGN KEY (id_client) REFERENCES client(id_client)
+        id_client INT NOT NULL,
+        account_number VARCHAR(20) UNIQUE,
+        FOREIGN KEY (id_client) REFERENCES client(id_client) ON DELETE CASCADE
     )",
 
     "CREATE TABLE IF NOT EXISTS transaction_type (
@@ -23,7 +23,7 @@ $sqlStatements = [
         name VARCHAR(50)
     )",
 
-    "CREATE TABLE IF NOT EXISTS transaction (
+    "CREATE TABLE IF NOT EXISTS transactions (
         id_transaction INT PRIMARY KEY AUTO_INCREMENT,
         id_account INT,
         amount DECIMAL(10,2),
@@ -48,7 +48,7 @@ foreach ($sqlStatements as $sql) {
     try {
         $db->query($sql);
     } catch (PDOException $e) {
-        echo "❌ Chyba při vytváření tabulky: " . $e->getMessage() . "<br>";
+        echo " Chyba při vytváření tabulky: " . $e->getMessage() . "<br>";
     }
 }
 ?>
